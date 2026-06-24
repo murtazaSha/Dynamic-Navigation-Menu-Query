@@ -1,0 +1,11 @@
+SELECT
+    null,
+    page_name,
+    CASE 
+        WHEN page_alias IS NOT NULL 
+        THEN '/ords/r/' || 'nishatwf/' || :APP_ALIAS || '/' || LOWER(page_alias)||'?session=&SESSION.'
+        ELSE '/ords/f?p=' || :APP_ID || ':' || page_id || ':&SESSION.:::::'  -- fallback
+    END AS app_target
+FROM apex_application_pages
+WHERE application_id = '39835' ---enter your application id
+ORDER BY page_id
